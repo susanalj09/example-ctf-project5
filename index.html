@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMR - Operación Red Segura 2026</title>
+    <style>
+        :root {
+            --green: #00ff41;
+            --dark-bg: #0d0d0d;
+            --error: #ff3333;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--green);
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .terminal {
+            width: 100%;
+            max-width: 800px;
+            background: #1a1a1a;
+            border: 2px solid var(--green);
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        .header {
+            border-bottom: 1px solid var(--green);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+        }
+
+        .level {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .level.active { display: block; }
+
+        input {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid var(--green);
+            color: var(--green);
+            font-size: 1.2rem;
+            width: 100%;
+            margin-top: 15px;
+            outline: none;
+        }
+
+        button {
+            background: var(--green);
+            color: black;
+            border: none;
+            padding: 10px 20px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .hint { color: #888; font-size: 0.9rem; margin-top: 10px; }
+        .error-msg { color: var(--error); display: none; margin-top: 10px; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="terminal">
+    <div class="header">
+        > SYSTEM: FRUTAS DEL SUR S.A. - PROTOCOLO DE AUDITORÍA v2.6<br>
+        > STATUS: ENTRADA DETECTADA...
+    </div>
+
+    <div id="level1" class="level active">
+        <h3>RETO 1: El Banner Inseguro</h3>
+        <p>Has realizado un escaneo con Nmap al servidor central. El servicio FTP ha respondido con un mensaje de bienvenida sospechoso.</p>
+        <p class="hint">Pista: Realiza `nmap -sV` en tu entorno o busca el banner en la documentación.</p>
+        <input type="text" id="flag1" value="BANNER_21" autocomplete="off">
+        <div id="error1" class="error-msg">ACCESO DENEGADO: Flag incorrecta.</div>
+        <button onclick="checkFlag(1, 'BANNER_21')">Desbloquear Puerto</button>
+    </div>
+
+    <div id="level2" class="level">
+        <h3>RETO 2: El Susurro del Tráfico</h3>
+        <p>¡Puerto desbloqueado! Hemos interceptado un archivo de tráfico (.pcap). Alguien entró por HTTP sin cifrar.</p>
+        <p class="hint">Pista: Filtra por `http.request.method == "POST"` en Wireshark y busca la contraseña.</p>
+        <input type="text" id="flag2" value="PASSWORD_ADMIN" autocomplete="off">
+        <div id="error2" class="error-msg">ERROR DE DECODIFICACIÓN...</div>
+        <button onclick="checkFlag(2, 'PASSWORD_ADMIN')">Infiltrarse en la Red</button>
+    </div>
+
+    <div id="level3" class="level">
+        <h3>RETO 3: El Muro de Fuego</h3>
+        <p>Estás dentro, pero el Firewall está bloqueando la salida. Analiza la regla que permite tráfico inseguro.</p>
+        <p class="hint">Pista: ¿Qué protocolo usa el puerto 80 que no debería estar permitido en administración?</p>
+        <input type="text" id="flag3" value="HTTP" autocomplete="off">
+        <div id="error3" class="error-msg">REGLA NO ENCONTRADA...</div>
+        <button onclick="checkFlag(3, 'HTTP')">Apagar Ransomware</button>
+    </div>
+
+    <div id="success" class="level">
+        <h2 style="color: gold;">¡SISTEMA RECUPERADO!</h2>
+        <p>Has salvado a la cooperativa de la pérdida de datos.</p>
+        <p>> Enviando informe a la dirección...</p>
+        <p><strong>CÓDIGO DE FINALIZACIÓN: AVOCADO</strong></p>
+        <button onclick="location.reload()">Reiniciar Terminal</button>
+    </div>
+</div>
+
+<script>
+    function checkFlag(level, correctFlag) {
+        const input = document.getElementById('flag' + level).value.trim();
+        const error = document.getElementById('error' + level);
+        
+        if (input === correctFlag) {
+            document.getElementById('level' + level).classList.remove('active');
+            const next = (level === 3) ? 'success' : 'level' + (level + 1);
+            document.getElementById(next).classList.add('active');
+        } else {
+            error.style.display = 'block';
+            setTimeout(() => { error.style.display = 'none'; }, 2000);
+        }
+    }
+</script>
+
+</body>
+</html>
